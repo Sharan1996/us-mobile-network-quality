@@ -24,8 +24,18 @@ Census county population                  ─┘                 │
 - **Test-weighted averages**, so a tile with 500 speed tests counts more than a tile with 1.
 - **dbt tests:** keys, relationships, a plausible-range test that catches unit errors, and a coverage warning.
 
-## Findings
-_To be added after the first run._
+## Findings (latest quarter, counties with ≥ 100 speed tests)
+
+- **US mobile download averages 312 Mbps, up 8% year over year**, consistent with continued 5G rollout.
+- **The urban vs rural gap is smaller than expected: 350 vs 321 Mbps (about 8%).**
+  Caveat: Ookla data only covers places where someone ran a test. Rural tests come mostly from
+  towns and highways, and areas with no signal produce no tests, so the true rural gap is likely larger.
+- **The slowest county is Ashe County, NC at 11.3 Mbps** (74 ms latency, 414 tests), about 28x slower
+  than the national average. Mountainous Blue Ridge terrain is a likely factor.
+- **Speeds vary far more between counties than between area types**: the biggest gaps are local
+  (terrain, tower density), not simply urban vs rural.
+
+
 
 ## Data sources and licenses
 - Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps. Based on analysis by Ookla of Speedtest Intelligence® data. Provided by Ookla via the Registry of Open Data on AWS. Ookla trademarks used under license. Non-commercial use.
