@@ -34,7 +34,7 @@ Census county population                  ─┘                 │
   than the national average. Mountainous Blue Ridge terrain is a likely factor.
 - **Speeds vary far more between counties than between area types**: the biggest gaps are local
   (terrain, tower density), not simply urban vs rural.
-
+![App screenshot](app/App_screenshot.png)
 
 
 ## Data sources and licenses
