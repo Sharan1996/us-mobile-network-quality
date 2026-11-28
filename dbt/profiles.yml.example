@@ -1,0 +1,14 @@
+# Copy to dbt/profiles.yml (in .gitignore) and fill in your password. Run dbt from dbt/ with --profiles-dir .
+net_quality:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: ZLSUORL-WT83899
+      user: SHARANMS
+      password: Saison@4699271929
+      role: ACCOUNTADMIN
+      warehouse: AIHA_WH
+      database: NET_QUALITY
+      schema: dev
+      threads: 4

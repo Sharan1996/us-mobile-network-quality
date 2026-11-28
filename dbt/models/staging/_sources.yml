@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    database: net_quality
+    schema: raw
+    tables:
+      - name: ookla_mobile_tiles
+        description: "Ookla Speedtest mobile performance tiles (zoom 16, ~610 m) inside US bounding boxes, one row per tile per quarter."
+        loaded_at_field: loaded_at
+      - name: census_counties
+        description: "Census 2023 cartographic county boundaries (1:500k), boundary stored as WKT text."
+      - name: census_county_population
+        description: "Census county population estimates, latest vintage year."

@@ -1,0 +1,12 @@
+pandas
+pyarrow
+numpy
+requests
+python-dotenv
+geopandas
+snowflake-connector-python[pandas]
+dbt-core~=1.12.0
+dbt-snowflake~=1.12.0
+streamlit
+pydeck
+plotly

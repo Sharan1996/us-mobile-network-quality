@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: dim_county
+    description: "One row per US county with population, land area and a density class (people per square mile: Urban >= 1000, Suburban >= 250, Small town >= 50, Rural < 50)."
+    columns:
+      - name: county_fips
+        description: "5-digit FIPS code. Primary key."
+        tests:
+          - unique
+          - not_null
+      - name: density_class
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Urban', 'Suburban', 'Small town', 'Rural', 'Unknown']
+      - name: population
+        tests:
+          - not_null:
+              config:
+                severity: warn   # a few territories / renamed counties have no estimate
+
+  - name: fct_county_network_quality
+    description: "One row per county per quarter: test-weighted mobile download, upload and latency from Ookla Speedtest tiles. Grain: county + quarter."
+    columns:
+      - name: county_quarter_id
+        tests:
+          - unique
+          - not_null
+      - name: county_fips
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_county')
+                field: county_fips
+      - name: avg_download_mbps
+        tests:
+          - not_null

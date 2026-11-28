@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_tiles_with_county
+    description: "Ookla tiles inside US counties: one row per tile per quarter, with the containing county's FIPS code. Tiles outside every county (Canada, Mexico, ocean) are dropped."
+    columns:
+      - name: county_fips
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_census_counties')
+                field: county_fips
+      - name: quadkey
+        tests:
+          - not_null

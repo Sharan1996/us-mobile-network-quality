@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# credentials - never commit
+.env
+profiles.yml
+.streamlit/secrets.toml
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# data (re-downloadable, too large for GitHub)
+data/raw/
+*.parquet
+*.zip

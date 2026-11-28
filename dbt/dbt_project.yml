@@ -1,0 +1,23 @@
+name: net_quality
+version: "1.0.0"
+config-version: 2
+profile: net_quality
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  net_quality:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: staging
+      +materialized: table   # the spatial join is expensive: compute once, store the result
+    marts:
+      +schema: marts
+      +materialized: table

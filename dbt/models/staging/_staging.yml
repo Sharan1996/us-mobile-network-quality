@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_ookla_mobile_tiles
+    description: "Ookla mobile tiles, Mbps, with a GEOGRAPHY point at the tile centre."
+    columns:
+      - name: quadkey
+        tests:
+          - not_null
+      - name: quarter_start
+        tests:
+          - not_null
+      - name: download_mbps
+        tests:
+          - not_null
+      - name: tests
+        tests:
+          - not_null
+
+  - name: stg_census_counties
+    description: "US counties with GEOGRAPHY boundary and centroid."
+    columns:
+      - name: county_fips
+        description: "5-digit FIPS code (state + county). Primary key."
+        tests:
+          - unique
+          - not_null
+      - name: county_geog
+        tests:
+          - not_null
+
+  - name: stg_census_county_population
+    columns:
+      - name: county_fips
+        tests:
+          - unique
+          - not_null
+      - name: population
+        tests:
+          - not_null
