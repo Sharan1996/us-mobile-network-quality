@@ -5,7 +5,7 @@ net_quality:
     dev:
       type: snowflake
       account: ZLSUORL-WT83899
-      user: SHARANMS
+      user: 
       password: 
       role: ACCOUNTADMIN
       warehouse: AIHA_WH
