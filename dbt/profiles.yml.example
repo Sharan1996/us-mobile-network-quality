@@ -6,7 +6,7 @@ net_quality:
       type: snowflake
       account: ZLSUORL-WT83899
       user: SHARANMS
-      password: Saison@4699271929
+      password: 
       role: ACCOUNTADMIN
       warehouse: AIHA_WH
       database: NET_QUALITY
